@@ -1,0 +1,8 @@
+import fs from 'fs';import {open,done} from './t.mjs';import {inject} from './lib.mjs';
+const SIM=['drone','drive','ship','leaf','walk','drop'];const list=process.argv[2].split(',');
+if(list[0]==='data'){const {b,p}=await open({},'data.html');fs.mkdirSync('fr/data',{recursive:true});for(let i=0;i<264;i++){const f=`fr/data/${String(i).padStart(4,'0')}.jpg`;if(fs.existsSync(f))continue;const r=await p.evaluate(i=>[at(i),document.querySelector('canvas').toDataURL('image/jpeg',.95).split(',')[1]],i);fs.writeFileSync(f,Buffer.from(r[1],'base64'));fs.appendFileSync('fr/data.txt',`${i} ${r[0]}\n`)}await b.close();list.shift()}
+if(list.length){const {b,p,errs}=await open({},'film.html#render');await p.evaluate(inject);await p.addScriptTag({path:'shots.js'});await p.evaluate(()=>fast(true));
+for(const n of list){fs.mkdirSync('fr/'+n,{recursive:true});const N=await p.evaluate(n=>(SH[n].setup(),SH[n].n),n),T=Date.now();let c=0;const still=n==='box'||n==='mini';if(still)await p.evaluate(()=>{fast(false);__api.gtao.enabled=true});
+ for(let i=0;i<N;i++){const f=`fr/${n}/${String(i).padStart(4,'0')}.jpg`,ex=fs.existsSync(f);if(ex&&!SIM.includes(n))continue;const r=await p.evaluate(([n,i,ex])=>{const v=SH[n].at(i);if(i===0)__api.redraw();return ex?null:[v??null,shoot()]},[n,i,ex]);if(!r)continue;fs.writeFileSync(f+'.t',Buffer.from(r[1],'base64'));fs.renameSync(f+'.t',f);if(r[0]!==null)fs.appendFileSync(`fr/${n}.txt`,`${i} ${JSON.stringify(r[0])}\n`);if(++c%24===0)console.log(n,i,((Date.now()-T)/c/1000).toFixed(1)+'s/frame')}
+ if(still)await p.evaluate(()=>{__api.gtao.enabled=false;fast(true)});await p.evaluate(n=>SH[n].end?.(),n);console.log('DONE',n,((Date.now()-T)/1000|0)+'s',errs.filter(e=>!/ERR_FAILED/.test(e)).slice(0,3))}await b.close()}
+done();
